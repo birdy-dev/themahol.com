@@ -7,6 +7,6 @@ and run the app. Use the guides below when planning changes or investigating pro
 - [Developer onboarding](onboarding.md): track your first contribution from local setup through preview, pull request, and production release.
 - [Pull request template](../.github/pull_request_template.md): semantic titles, change summaries, and validation.
 - [Architecture](architecture.md): app structure, technology, Stripe checkout, Cloudflare deployment, and domains.
-- [Debugging](debug.md): local reproduction, Stripe test payments, Cloudflare logs, and deployment failures.
+- [Debugging](debug.md): local reproduction, local email with MailDev, Stripe test payments, Cloudflare logs, and deployment failures.
 
 Keep this index updated when adding or renaming documentation.

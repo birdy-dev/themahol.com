@@ -11,6 +11,16 @@ pnpm dev
 
 Use the browser's developer tools: **Console** shows browser errors, and **Network** shows the request to `/api/checkout/`. Record the pass/class, response status, time, and whether it fails locally or only in the preview. The terminal running `pnpm dev` shows server activity. Before sharing a fix, run `pnpm fmt`, `pnpm check`, and `pnpm build`.
 
+## Test email locally
+
+Email is sent with Nodemailer over SMTP. Locally, MailDev acts as both the SMTP server and a fake inbox, so nothing reaches a real address. The SMTP defaults in `.env.example` point at MailDev; run `pnpm setup:env` or copy the `SMTP_` and `MAIL_FROM` lines into an existing `.env`, then restart `pnpm dev`.
+
+```sh
+pnpm mail
+```
+
+Keep it running next to `pnpm dev` and open `http://localhost:1080` to read captured messages. MailDev listens for SMTP on port 1025 and binds only to this machine. Messages are kept in memory and cleared when MailDev stops. Server code sends through `createMailer(env).send(...)` from `src/lib/mailer.ts`; a connection refused error usually means MailDev is not running.
+
 ## Test with Stripe
 
 Use the matching Mahol test account and test Price IDs. In hosted Checkout, use `4242 4242 4242 4242`, a future expiry, and any three-digit CVC; see [Stripe's test scenarios](https://docs.stripe.com/testing) for declines. Check all five passes, class selection and clearing, cancellation, and the successful return page. Subscriptions should renew monthly or every three months; both-class passes should save `class=both`.
