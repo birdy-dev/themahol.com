@@ -12,7 +12,8 @@
     "setup:env": "node scripts/setup_env.mjs",
     "fmt": "oxfmt --write .",
     "fmt:check": "oxfmt --check .",
-    "mail": "maildev --ip 127.0.0.1 --web-ip 127.0.0.1"
+    "email": "node scripts/email.mjs",
+    "send_email": "node scripts/send_email.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.4",

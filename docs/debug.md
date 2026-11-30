@@ -16,10 +16,16 @@ Use the browser's developer tools: **Console** shows browser errors, and **Netwo
 Email is sent with Nodemailer over SMTP. Locally, MailDev acts as both the SMTP server and a fake inbox, so nothing reaches a real address. The SMTP defaults in `.env.example` point at MailDev; run `pnpm setup:env` or copy the `SMTP_` and `MAIL_FROM` lines into an existing `.env`, then restart `pnpm dev`.
 
 ```sh
-pnpm mail
+pnpm email
 ```
 
-Keep it running next to `pnpm dev` and open `http://localhost:1080` to read captured messages. MailDev listens for SMTP on port 1025 and binds only to this machine. Messages are kept in memory and cleared when MailDev stops. Server code sends through `createMailer(env).send(...)` from `src/lib/mailer.ts`; a connection refused error usually means MailDev is not running.
+`pnpm email` starts MailDev, checks that Nodemailer can connect to it, and prints the SMTP port (1025) and web inbox URL (`http://localhost:1080`). Keep it running, then send a sample message from a second terminal and read it in the web inbox:
+
+```sh
+pnpm send_email
+```
+
+Both commands bind only to this machine and refuse to run if `SMTP_HOST` in `.env` points anywhere else, so samples never reach a real provider. Messages are kept in memory and cleared when MailDev stops. If `pnpm email` reports a port in use, MailDev is already running. If `pnpm send_email` cannot reach MailDev, start `pnpm email` first. Server code sends through `createMailer(env).send(...)` from `src/lib/mailer.ts`.
 
 ## Test with Stripe
 
